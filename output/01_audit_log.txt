@@ -1,0 +1,45 @@
+=== 01 LOG VALIDATION ===
+events: 1,202,267  |  columns: 19
+applications: 31,509
+offers (non-null OfferID): 42,995
+activities: 26 distinct
+lifecycle values: {'complete': np.int64(475306), 'suspend': np.int64(215402), 'schedule': np.int64(149104), 'start': np.int64(128227), 'resume': np.int64(127160), 'ate_abort': np.int64(85224), 'withdraw': np.int64(21844)}
+time range: 2016-01-01 09:51:15.304000+00:00 -> 2017-02-01 14:11:03.499000+00:00
+null timestamps: 0 | null activity: 0
+duplicate EventID: 0
+
+=== 02 PAIRING RESULTS ===
+paired instances: 128,227  (tied/zero-length: 0, right-censored: 86,365)
+milestone-only completes (no start, NULL duration): 433,444 across 18 activities
+top milestone-only: [('O_Create Offer', 42995), ('O_Created', 42995), ('O_Sent (mail and online)', 39707), ('A_Validating', 38816), ('A_Accepted', 31509)]
+
+=== 03 VALIDATION TESTS ===
+TEST 1 consumption (each instance <=1 completed interval): PASS
+TEST 2 envelope (active<=case span): 7,989 violations out of 31,500 cases -> interpreted: parallel work items overlap within case span; active sums are upper bounds unless overlap-union is applied
+
+=== 04 KEY MEASURES (discovery-side descriptive stats) ===
+active handling time (minutes) by work item:
+                          count   median      mean
+activity                                          
+W_Complete application    19104    13.67    571.03
+W_Validate application    15848  1602.43   3437.62
+W_Handle leads             3493     1.54     22.38
+W_Call incomplete files    2793  1442.12  10572.00
+W_Call after offers         342     1.19   2152.81
+W_Assess potential fraud    282  1563.22   5537.95
+
+customer response wait after offer sent (hours): n=38,637 median=260.3 mean=384.2
+
+=== 05 CHRONOLOGICAL HOLDOUT ===
+boundary D = 2016-09-16 15:05:59.243800064+00:00  (cases starting <=D are discovery)
+discovery cases: 22,056 | holdout cases: 9,453
+open-at-boundary discovery cases excluded from outcome metrics: computed separately below
+cases crossing boundary (started<=D, last event>D): 2,432 -> excluded from any outcome-linked metric
+loan-goal share drift (discovery vs holdout, top rows):
+                        discovery  holdout  abs_diff
+case:LoanGoal                                       
+Unknown                     0.083    0.057     0.026
+Home improvement            0.236    0.260     0.023
+Existing loan takeover      0.171    0.193     0.022
+Car                         0.300    0.286     0.014
+Not speficied               0.035    0.030     0.005

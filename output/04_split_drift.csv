@@ -1,0 +1,15 @@
+case:LoanGoal,discovery,holdout,abs_diff
+Car,0.3001,0.2865,0.0137
+Home improvement,0.2364,0.2597,0.0233
+Existing loan takeover,0.1712,0.1932,0.022
+"Other, see explanation",0.0939,0.0968,0.0029
+Unknown,0.0829,0.0568,0.0261
+Not speficied,0.0354,0.0301,0.0052
+Remaining debt home,0.0263,0.0278,0.0016
+Extra spending limit,0.0183,0.0235,0.0052
+Caravan / Camper,0.0124,0.01,0.0024
+Motorcycle,0.0098,0.0061,0.0037
+Boat,0.0071,0.0048,0.0023
+Tax payments,0.0051,0.0041,0.001
+Business goal,0.0012,0.0004,0.0008
+Debt restructuring,0.0,0.0001,0.0001
